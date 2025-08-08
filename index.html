@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Increff × Easyship — D2C Inventory Value Chain</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      /* Increff */
+      --increff-teal:#00C6AE;
+      --increff-blue:#1E90FF;
+      /* Easyship */
+      --easyship-navy:#0B1E39;
+      --easyship-sky:#6DB7FF;
+      /* Shared neutrals */
+      --ink:#0B1320;
+      --ink-2:#1f2a44;
+      --muted:#5d6b89;
+      --bg:#0e1116;
+      --card:#111827;
+      --border:#23324a;
+      --success:#00e5a8;
+      --warning:#ffce5a;
+      --danger:#ff6b6b;
+      /* Gradient controls */
+      --hero-grad: linear-gradient(135deg, var(--increff-teal) 0%, var(--increff-blue) 50%, var(--easyship-sky) 100%);
+      --chip-grad: linear-gradient(90deg, var(--easyship-navy), var(--increff-blue));
+      --btn-grad: linear-gradient(135deg, var(--increff-teal), var(--easyship-sky));
+      --table-grad: linear-gradient(180deg, rgba(109,183,255,.15), rgba(0,198,174,.10));
+      --shadow: 0 10px 30px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.06);
+      --radius: 16px;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;height:100%;background:radial-gradient(1200px 700px at 80% -100px,rgba(30,144,255,.35),transparent 60%),radial-gradient(800px 600px at -10% 20%, rgba(0,198,174,.25), transparent 60%),var(--bg);color:#eaf1ff;font-family:"Montserrat",system-ui,-apple-system,Segoe UI,Roboto,Arial}
+    a{color:#9ad0ff;text-decoration:none} a:hover{text-decoration:underline}
+    .wrap{max-width:1200px;margin:0 auto;padding:24px}
+    header.brandbar{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 20px;margin:18px auto 0;border:1px solid var(--border);border-radius:999px;background:rgba(255,255,255,.02);backdrop-filter:blur(8px)}
+    .logos{display:flex;align-items:center;gap:18px}
+    .divider{width:1px;height:28px;background:linear-gradient(180deg, transparent, #365a9a, transparent)}
+    .badge{font-weight:600;font-size:12px;padding:8px 12px;border-radius:999px;background:var(--chip-grad);box-shadow:var(--shadow);border:1px solid rgba(255,255,255,.08)}
+    .hero{margin:28px auto 10px;padding:36px;border-radius:var(--radius);background:var(--hero-grad);box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero::after{content:"";position:absolute;inset:-2px;pointer-events:none;border-radius:inherit;mask:linear-gradient(#000,transparent 35%);background:radial-gradient(600px 120px at 20% -40px, rgba(255,255,255,.55), transparent 70%)}
+    h1{margin:0;font-size:38px;line-height:1.05;letter-spacing:.2px;text-shadow:0 8px 30px rgba(11,30,57,.25)}
+    .sub{margin-top:10px;max-width:920px;color:#f0f6ff;font-weight:500;opacity:.95}
+    .cta{margin-top:22px;display:flex;gap:14px;flex-wrap:wrap}
+    .btn{appearance:none;border:0;border-radius:14px;padding:14px 18px;font-weight:700;letter-spacing:.3px;cursor:pointer;box-shadow:var(--shadow)}
+    .btn.primary{background:var(--btn-grad);color:#062039}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.2);color:#eaf1ff}
+    section{margin:26px 0}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}
+    .card{grid-column:span 12;background:linear-gradient(180deg, rgba(3,9,20,.6), rgba(17,24,39,.9)), var(--table-grad);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow)}
+    @media(min-width:900px){.col-6{grid-column:span 6} .col-4{grid-column:span 4}}
+    h2{margin:0 0 10px;font-size:24px}
+    table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border-radius:12px;border:1px solid var(--border);background:rgba(255,255,255,.02)}
+    th,td{padding:12px 14px;text-align:left;vertical-align:top}
+    thead th{background:rgba(255,255,255,.05);font-size:12px;text-transform:uppercase;letter-spacing:.8px;color:#d2e6ff;border-bottom:1px solid var(--border)}
+    tbody tr+tr td{border-top:1px solid rgba(255,255,255,.06)}
+    .kpis{display:flex;gap:12px;flex-wrap:wrap}
+    .kpi{flex:1 1 180px;min-width:180px;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:12px;padding:14px}
+    .kpi strong{display:block;font-size:22px}
+    footer{margin:22px 0 60px;color:#9bb1d6}
+    /* Inline SVG sizing */
+    .logo-svg{height:28px;display:block}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="brandbar" aria-label="Partner logos">
+      <div class="logos">
+        <!-- Increff inline SVG (stylized 'i' monogram + wordmark placeholder) -->
+        <svg class="logo-svg" viewBox="0 0 240 40" role="img" aria-label="Increff">
+          <defs>
+            <linearGradient id="incGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--increff-teal)"/>
+              <stop offset="100%" stop-color="var(--increff-blue)"/>
+            </linearGradient>
+          </defs>
+          <!-- Monogram -->
+          <g>
+            <rect x="2" y="4" width="10" height="32" rx="5" fill="url(#incGrad)"/>
+            <circle cx="7" cy="7" r="5" fill="url(#incGrad)"/>
+          </g>
+          <!-- Wordmark (clean geometric placeholder set in paths for pixel-safe rendering) -->
+          <g transform="translate(22,8)" fill="#ffffff" opacity="0.96">
+            <path d="M0 4h6v16H0zM10 4h6v3c1-2 3-3 6-3 5 0 8 3 8 9v7h-6v-6c0-3-1-5-4-5s-4 2-4 5v6h-6V4zM40 4h6v3c1-2 4-3 7-3 6 0 10 4 10 11s-4 11-10 11c-3 0-6-1-7-3v11h-6V4zm19 8c0-4-2-6-5-6s-5 2-5 6 2 7 5 7 5-3 5-7zM70 4h7l5 14 5-14h7l-9 20h-6L70 4zM106 4h6v20h-6V4zM118 0h6v6h-6V0zm0 8h6v16h-6V8z"/>
+          </g>
+        </svg>
+        <div class="divider" aria-hidden="true"></div>
+        <!-- Easyship inline SVG (box + wordmark placeholder) -->
+        <svg class="logo-svg" viewBox="0 0 260 40" role="img" aria-label="Easyship">
+          <defs>
+            <linearGradient id="esGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="var(--easyship-navy)"/>
+              <stop offset="100%" stop-color="var(--easyship-sky)"/>
+            </linearGradient>
+          </defs>
+          <!-- Monogram: tilted parcel -->
+          <g transform="translate(2,6) rotate(-8 16 14)">
+            <rect x="0" y="0" width="28" height="22" rx="4" fill="url(#esGrad)"/>
+            <path d="M0 6h28" stroke="rgba(255,255,255,.65)" stroke-width="2"/>
+            <path d="M14 0v22" stroke="rgba(255,255,255,.65)" stroke-width="2"/>
+          </g>
+          <!-- Wordmark (geometric placeholder) -->
+          <g transform="translate(36,8)" fill="#ffffff" opacity="0.96">
+            <path d="M0 16c0-7 5-12 12-12 5 0 8 2 10 5l-5 3c-1-2-3-3-5-3-3 0-6 3-6 7s3 7 6 7c2 0 4-1 5-3l5 3c-2 3-5 5-10 5-7 0-12-5-12-12zM36 4h6v4c2-3 4-4 7-4 6 0 9 4 9 10v10h-6V16c0-3-1-5-4-5s-5 2-6 5v8h-6V4zM66 4h6v3c1-2 3-3 6-3 5 0 9 3 9 9v11h-6V16c0-3-2-5-5-5s-4 2-4 5v8h-6V4zM96 4h6v20h-6V4zM108 0h6v6h-6V0zm0 8h6v16h-6V8zM122 4h7l5 8 5-8h7l-8 12 8 8h-7l-5-6-5 6h-7l8-8-8-12z"/>
+          </g>
+        </svg>
+      </div>
+      <span class="badge">Inventory Value Chain for D2C</span>
+    </header>
+
+    <section class="hero">
+      <h1>One Value Chain from Demand Planning to Doorstep</h1>
+      <p class="sub">Bring Increff’s Merchandising + OMS/WMS together with Easyship’s multi‑carrier shipping to unlock higher sell‑through, 99.9%+ accuracy, and faster, cheaper delivery—purpose‑built for Fashion (Apparel, Footwear, BPC, Accessories) and Electronics.</p>
+      <div class="cta">
+        <a class="btn primary" href="#modules">Explore Modules</a>
+        <a class="btn ghost" href="#tables">See Business Impact</a>
+      </div>
+    </section>
+
+    <section id="modules" class="grid">
+      <div class="card col-6">
+        <h2>Increff Merchandising</h2>
+        <div class="kpis">
+          <div class="kpi"><strong>True Demand</strong><span>Store‑SKU/attribute level</span></div>
+          <div class="kpi"><strong>Auto Replenishment</strong><span>Right store, right time</span></div>
+          <div class="kpi"><strong>MFP & OTB</strong><span>Plan → Buy → Allocate</span></div>
+        </div>
+      </div>
+      <div class="card col-6">
+        <h2>Increff OMS/WMS</h2>
+        <div class="kpis">
+          <div class="kpi"><strong>99.9%+ Accuracy</strong><span>Serialized, scan‑based</span></div>
+          <div class="kpi"><strong>&lt;15s Sync</strong><span>One‑view inventory</span></div>
+          <div class="kpi"><strong>Peak‑ready</strong><span>100k+ dispatch/day/WH</span></div>
+        </div>
+      </div>
+      <div class="card col-12">
+        <h2>Easyship Shipping</h2>
+        <div class="kpis">
+          <div class="kpi"><strong>550+ Services</strong><span>Global multi‑carrier</span></div>
+          <div class="kpi"><strong>Up to 90% Off</strong><span>Discounted rates</span></div>
+          <div class="kpi"><strong>Branded CX</strong><span>Tracking & emails</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tables" class="grid">
+      <div class="card col-12">
+        <h2>End‑to‑End Value Chain</h2>
+        <table>
+          <thead>
+            <tr><th>Stage</th><th>Problem</th><th>What We Do</th><th>KPIs Moved</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Plan & Buy</strong></td>
+              <td>Over/under buys, missed trends</td>
+              <td>True‑demand forecasting, MFP, OTB, range planning</td>
+              <td>GM%, sell‑through, weeks of cover</td>
+            </tr>
+            <tr>
+              <td><strong>Allocate & Replenish</strong></td>
+              <td>Broken size sets, slow movers</td>
+              <td>Auto replenishment, IST, regional utilization</td>
+              <td>ROS, inventory health, revenue</td>
+            </tr>
+            <tr>
+              <td><strong>Fulfilment</strong></td>
+              <td>Errors, backorders, high cost</td>
+              <td>Serialized WMS, OMS split‑routing, SFS</td>
+              <td>Pick/pack time, accuracy, cost/order</td>
+            </tr>
+            <tr>
+              <td><strong>Ship</strong></td>
+              <td>Expensive & slow delivery</td>
+              <td>Rate shopping, label/manifest, branded tracking</td>
+              <td>On‑time, NPS, CAC/LTV</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card col-12">
+        <h2>Fashion & Electronics Focus</h2>
+        <table>
+          <thead>
+            <tr><th>Category</th><th>Nuance</th><th>How This Helps</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Apparel</td><td>Size/fit volatility</td><td>Attribute‑level buy, size‑wise replenishment, IST</td></tr>
+            <tr><td>Footwear</td><td>Size sets & brokenness</td><td>Size‑set IST and replen, store style ranking</td></tr>
+            <tr><td>BPC</td><td>Shades/SKUs & expiry</td><td>Variant‑level forecasting, serialization to prevent fraud</td></tr>
+            <tr><td>Accessories</td><td>Wide assortment</td><td>Granular clustering, bestseller reorders</td></tr>
+            <tr><td>Electronics</td><td>S/N & returns</td><td>Serialized OMS/WMS, accurate RTO/returns</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="wrap">
+      <p><strong>Notes on logos:</strong> These are inline SVG placeholders styled with official‑leaning hues. If you need the official vector paths, send the SVGs and I’ll drop them in without changing layout.</p>
+    </footer>
+  </div>
+</body>
+</html>
